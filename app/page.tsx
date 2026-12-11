@@ -1,58 +1,47 @@
-import JsonLd from "@/components/seo/JsonLd";
+import InfoSection from "@/components/ui/InfoSection";
+import Hero from "@/components/Home/Hero";
+import { info, projects, services, solutions } from "@/data/home/home";
+import ThreeColGridShowcase from "@/components/ui/ThreeColGridShowcase";
+import ShowcaseCard from "@/components/ui/ShowcaseCard";
+import HorizontalScroll from "@/components/ui/HorizontalScroll";
+import Projects from "@/components/Home/Projects";
+import ContactRef from "@/components/reusables/ContactRef";
 
-import Hero from "@/components/sections/Home/Hero";
-import Services from "@/components/sections/Home/Services";
-import OurSolutions from "@/components/sections/Home/OurSolutions";
-import OurWork from "@/components/sections/Home/Websites";
-import Insights from "@/components/sections/Home/ResearchInsights";
-import ContactCta from "@/components/sections/Home/ContactCta";
-import { AboutNavo } from "@/components/sections/Home/AboutNavo";
+const page = () => {
+  const serviceTitle = {
+    heading: "Services",
+    description:
+      "We build websites, software, mobile apps, and AI solutions to help businesses grow and work smarter.",
+    additional: {
+      button: "Start Now",
+      link: "/contact",
+      buttonStyle: {
+        margin: "0",
+      },
+    },
+  };
 
-import { servicesContent } from "@/components/sections/Services/data";
-
-import {
-  buildMetadata,
-  organizationSchema,
-  websiteSchema,
-  serviceListSchema,
-} from "@/lib/seo";
-
-export const metadata = buildMetadata({
-  title: "Software Development Company in Nepal | Navo Cloud Solutions",
-  description:
-    "Navo Cloud Solutions builds business websites, custom software, mobile apps and AI solutions in Nepal and worldwide.",
-  path: "/",
-  keywords: [
-    "software development company Nepal",
-    "IT company Nepal",
-    "web development company Nepal",
-    "custom software development Nepal",
-    "AI development company Nepal",
-    "mobile app development Nepal",
-    "business software solutions Nepal",
-    "website development Kathmandu",
-    "Navo Cloud Solutions",
-  ],
-});
-
-export default function HomePage() {
   return (
-    <>
-      <JsonLd
-        schema={[
-          organizationSchema(),
-          websiteSchema(),
-          serviceListSchema(servicesContent.services),
-        ]}
-      />
-
+    <main className="overflow-x-clip">
       <Hero />
-      <Services />
-      <OurSolutions />
-      <OurWork />
-      <Insights />
-      <AboutNavo />
-      <ContactCta />
-    </>
+      <section className="w-full bg-gray-100">
+        <InfoSection data={info} />
+      </section>
+      <ThreeColGridShowcase
+        data={[serviceTitle, ...services]}
+        style={{ backgroundColor: "#f7f7f7" }}
+      />
+      <HorizontalScroll contentWidth={`${solutions.length * 100}vw`} top={0}>
+        {solutions?.map((elem, index) => (
+          <ShowcaseCard data={elem} key={index} index={index} />
+        ))}
+      </HorizontalScroll>
+
+      <Projects top={53} data={projects} />
+
+      <ContactRef />
+    </main>
   );
-}
+};
+
+export default page;
